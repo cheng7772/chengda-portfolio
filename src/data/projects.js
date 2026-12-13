@@ -36,7 +36,48 @@ export const projects = [
       github: "https://github.com/cheng7772/chengda-portfolio",
       figma: "",
     },
-    caseStudy: { ...emptyCaseStudy },
+    caseStudy: {
+      overview:
+        "A personal portfolio that brings my websites, apps, games and design work together in one place. I designed and built it from scratch as a long-term personal brand site.",
+      problem:
+        "Recruiters and clients need to understand what I can build quickly, but my work had no single home and no context about how each project was made.",
+      objectives: [
+        "Let visitors understand who I am within a few seconds",
+        "Show the process behind each project, not just screenshots",
+        "Add new projects by editing data only, without touching page code",
+        "Work well on both mobile and desktop",
+      ],
+      features: [
+        "Smart project filter with the category saved in the URL",
+        "Keyword search by project name or technology",
+        "A case study page for every project",
+        "Dark Modern design system built with Tailwind CSS",
+      ],
+      role: "Solo project — design, development and deployment",
+      screenshots: [],
+      process: [
+        "Planned the sitemap, content and visual direction",
+        "Set up Vite, React and a Tailwind CSS design system",
+        "Built routing, layout and reusable UI components",
+        "Added project data, filtering and case study pages",
+        "Deploy to Vercel and test on real devices",
+      ],
+      challenges: [
+        {
+          problem:
+            "The Web, App, Game and Design pages had identical layouts, and copying them four times would be hard to maintain.",
+          solution:
+            "Built a single CategoryPage component that receives the category as a prop.",
+        },
+        {
+          problem:
+            "The selected filter was lost whenever the page was refreshed.",
+          solution:
+            "Moved the active category into the URL with useSearchParams, so the filter survives refreshes and can be shared as a link.",
+        },
+      ],
+      demoVideo: "",
+    },
   },
   {
     slug: "personal-finance-tracker",
