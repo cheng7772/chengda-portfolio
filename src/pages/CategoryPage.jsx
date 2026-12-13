@@ -1,4 +1,5 @@
 import { getProjectsByCategory } from "../data/projects";
+import ProjectGrid from "../components/projects/ProjectGrid";
 
 export default function CategoryPage({ category }) {
   const items = getProjectsByCategory(category);
@@ -12,13 +13,7 @@ export default function CategoryPage({ category }) {
       {items.length === 0 ? (
         <p className="text-muted">No projects yet. Coming soon!</p>
       ) : (
-        <ul className="space-y-2">
-          {items.map((p) => (
-            <li key={p.slug}>
-              {p.title} <span className="text-muted">— {p.status}</span>
-            </li>
-          ))}
-        </ul>
+        <ProjectGrid projects={items} />
       )}
     </section>
   );
