@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { contacts } from "../../data/contact";
 
 const categories = [
   { to: "/web", label: "Web" },
@@ -29,6 +30,20 @@ export default function Footer() {
             </li>
           ))}
         </ul>
+        <div className="flex gap-4">
+          {contacts.map(({ icon: Icon, label, href, external }) => (
+            <a
+              key={label}
+              href={href}
+              target={external ? "_blank" : undefined}
+              rel={external ? "noopener noreferrer" : undefined}
+              aria-label={label}
+              className="text-muted transition-colors hover:text-accent"
+            >
+              <Icon size={18} />
+            </a>
+          ))}
+        </div>
       </div>
     </footer>
   );

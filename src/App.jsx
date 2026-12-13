@@ -5,7 +5,6 @@ import About from "./pages/About";
 import Projects from "./pages/Projects";
 import CategoryPage from "./pages/CategoryPage";
 import ProjectDetail from "./pages/ProjectDetail";
-import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 
 export default function App() {
@@ -21,7 +20,6 @@ export default function App() {
           <Route path="app" element={<CategoryPage category="app" />} />
           <Route path="game" element={<CategoryPage category="game" />} />
           <Route path="design" element={<CategoryPage category="design" />} />
-          <Route path="contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

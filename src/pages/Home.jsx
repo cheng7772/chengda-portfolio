@@ -3,6 +3,7 @@ import { Globe, Smartphone, Gamepad2, Palette, ArrowRight } from "lucide-react";
 import { getFeaturedProjects, getProjectsByCategory } from "../data/projects";
 import ProjectGrid from "../components/projects/ProjectGrid";
 import Button from "../components/ui/Button";
+import { contacts, email } from "../data/contact";
 
 const services = [
   {
@@ -57,7 +58,7 @@ export default function Home() {
           <Button to="/projects">
             View My Work <ArrowRight size={18} />
           </Button>
-          <Button to="/contact" variant="ghost">
+          <Button href={`mailto:${email}`} variant="ghost">
             Contact Me
           </Button>
         </div>
@@ -110,16 +111,38 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ④ CTA */}
-      <section className="rounded-3xl border border-border bg-linear-to-br from-accent/20 to-surface p-10 text-center md:p-16">
+      {/* ④ Contact */}
+      <section
+        id="contact"
+        className="rounded-3xl border border-border bg-linear-to-br from-accent/20 to-surface p-10 text-center md:p-16"
+      >
         <h2 className="font-display text-3xl font-bold md:text-4xl">
           Have an idea?
         </h2>
         <p className="mt-4 text-muted">
-          Let's build something amazing together.
+          I'm open to developer roles and freelance projects.
         </p>
-        <div className="mt-8">
-          <Button to="/contact">Get in Touch</Button>
+        <a
+          href={`mailto:${email}`}
+          className="mt-6 inline-block font-display text-xl font-bold text-accent hover:underline md:text-2xl"
+        >
+          {email}
+        </a>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          {contacts.map(({ icon: Icon, label, href, external }) => (
+            <Button
+              key={label}
+              href={href}
+              variant="ghost"
+              target={external ? "_blank" : undefined}
+              rel={external ? "noopener noreferrer" : undefined}
+            >
+              <Icon size={18} /> {label}
+            </Button>
+          ))}
+          <Button href="/resume.pdf" download>
+            Download CV
+          </Button>
         </div>
       </section>
     </div>
