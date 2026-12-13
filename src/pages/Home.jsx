@@ -3,7 +3,7 @@ import Tag from "../components/ui/Tag";
 
 export default function Home() {
   return (
-    <section className="mx-auto max-w-5xl px-6 py-24">
+    <section className="py-12">
       <p className="text-accent font-medium mb-4">Hi, I'm</p>
       <h1 className="font-display text-5xl md:text-7xl font-bold mb-6">
         CHING CHENG DA
@@ -15,8 +15,8 @@ export default function Home() {
         </p>
       </div>
       <div className="mt-10 flex flex-wrap gap-4">
-        <Button href="#projects">View My Work</Button>
-        <Button href="#contact" variant="ghost">
+        <Button to="/projects">View My Work</Button>
+        <Button to="/contact" variant="ghost">
           Contact Me
         </Button>
       </div>

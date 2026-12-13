@@ -1,6 +1,9 @@
+import { Link } from "react-router";
+
 export default function Button({
   children,
   variant = "primary",
+  to,
   href,
   ...props
 }) {
@@ -13,11 +16,18 @@ export default function Button({
       "border border-border text-text hover:border-accent hover:text-accent",
   };
 
-  const Tag = href ? "a" : "button";
+  let Component = "button";
+  if (to) Component = Link;
+  else if (href) Component = "a";
 
   return (
-    <Tag href={href} className={`${base} ${styles[variant]}`} {...props}>
+    <Component
+      to={to}
+      href={href}
+      className={`${base} ${styles[variant]}`}
+      {...props}
+    >
       {children}
-    </Tag>
+    </Component>
   );
 }
